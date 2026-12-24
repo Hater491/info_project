@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Панель админа — VulnShop</title>
+<style>
+  body {
+    background: #14141e;
+    color: #ffffff;
+    font-family: Arial, sans-serif;
+    margin: 24px;
+  }
+  a { color: #7ab7ff; }
+
+  /* Плашка-подложка таблицы, чтобы чёрный текст был виден */
+  table {
+    background: #ffffff;
+    color: #000000;
+    border-collapse: collapse;
+  }
+  table, th, td {
+    border: 1px solid #999999;
+  }
+  th, td {
+    padding: 6px 12px;
+    text-align: left;
+  }
+
+  /* Надписи ID, Логин, Пароль, Админ — чёрные */
+  th { color: #000000; }
+</style>
+</head>
+<body>
+<!-- HEADER SECTION -->
+<h1>Панель админа</h1>
+<p>Привет, {{ username }} — <a href="{{ url_for('logout') }}">выйти</a></p>
+<!-- END HEADER SECTION -->
+
+<h2>Пользователи</h2>
+<table>
+  <tr>
+    <th>ID</th>
+    <th>Логин</th>
+    <th>Пароль</th>
+    <th>Админ</th>
+  </tr>
+  {% for u in users %}
+  <tr>
+    <td>{{ u["id"] }}</td>
+    <td>{{ u["username"] }}</td>
+    <td>{{ u["password"] }}</td>
+    <td>{{ "да" if u["is_admin"] else "нет" }}</td>
+  </tr>
+  {% endfor %}
+</table>
+</body>
+</html>

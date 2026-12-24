@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<style>
+  body, h1, p, a, label, input, button, .error, form, div, span {
+    color: #fff !important;
+  }
+</style>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>VulnShop</title>
+    <style>
+        body { font-family: sans-serif; max-width: 700px; margin: 40px auto; }
+        .card { border: 1px solid #ccc; border-radius: 8px; padding: 12px 16px; margin: 10px 0; }
+        .price { font-weight: bold; }
+        header { display: flex; justify-content: space-between; align-items: center; }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>CommonShop</h1>
+        <div>
+            Привет, {{ username }}
+            {% if is_admin %}<strong>(админ)</strong>{% endif %}
+            — <a href="{{ url_for('logout') }}">выйти</a>
+        </div>
+    </header>
+    <hr>
+    {% for p in products %}
+    <div class="card">
+        <h2>{{ p["name"] }}</h2>
+        <p>{{ p["description"] }}</p>
+        <p class="price">{{ "%.0f"|format(p["price"]) }} ₽</p>
+    </div>
+    {% endfor %}
+</body>
+</html>
