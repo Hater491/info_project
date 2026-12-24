@@ -1,5 +1,5 @@
 import sys, os, platform, socket, time, json
-
+#
 def get_system_info():
     info = {
         "ОС": platform.system(),
