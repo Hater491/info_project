@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <title>VulnShop — вход</title>
+  <style>
+    body {
+      background: #1e1e2e;
+      font-family: sans-serif;
+      color: #ffffff;
+      margin: 0;
+      padding: 40px;
+    }
+    h1 {
+      color: #ffffff;
+    }
+    .error {
+      color: #ff6b6b;
+    }
+    /* Плашки: белый фон, чёрный текст */
+    input, button {
+      background: #ffffff;
+      color: #000000;
+      border: 1px solid #cccccc;
+      border-radius: 4px;
+      padding: 6px 10px;
+      font-size: 14px;
+    }
+    input::placeholder {
+      color: #000000;
+      opacity: 1;
+    }
+  </style>
+</head>
+<body>
+  <h1>CommonShop — вход</h1>
+
+  {% if error %}
+  <p class="error">{{ error }}</p>
+  {% endif %}
+
+  <!-- FORM SECTION -->
+  <form method="post">
+    <p><input type="text" name="username" placeholder="Логин" required></p>
+    <p><input type="password" name="password" placeholder="Пароль" required></p>
+    <p><button type="submit">Войти</button></p>
+  </form>
+  <!-- END FORM SECTION -->
+</body>
+</html>
